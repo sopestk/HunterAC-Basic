@@ -1,0 +1,17 @@
+name: Hunter
+version: '${version}'
+main: me.looky.hunter.HunterPlugin
+api-version: '1.20'
+authors: [ looky ]
+description: Low-level packet anticheat focused on combat (killaura) detection.
+folia-supported: false
+softdepend: [ ]
+permissions:
+  hunter.alerts:
+    description: Receive Hunter detection broadcasts
+    default: op
+commands:
+  hunter:
+    description: Hunter admin command
+    usage: /hunter [info <player>|alerts|reload]
+    permission: hunter.alerts

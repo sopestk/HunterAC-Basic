@@ -1,0 +1,57 @@
+# Hunter AC
+
+# Подробная телеметрия всех проверок в консоль
+# (только для разработчиков)
+debug: true
+
+alerts:
+  # %player%, %category%, %check%, %vl%, %info%
+  # %category% - раздел детекта: Combat | Simulation, Combat | RSimulation, Combat | Static
+  # Цвета задаются в формате &#RRGGBB
+  format: "&#9E9E9E[&#FFFFFFHunter&#9E9E9E] &#FFFFFF%player% &#9E9E9Eнарушил %category% &#9E9E9E(&#FFFFFF%check%&#9E9E9E) &#9E9E9EVL &#FFFFFF%vl% &#9E9E9E| (%info%)"
+  # Право на уведомление
+  permission: hunter.alerts
+  broadcast-to-console: true
+
+# Источник пакетов
+# nms
+# packetevents
+
+net:
+  backend: packetevents
+
+checks:
+  #Reverse Simulation / Обратная симуляция ауры
+  rsimulation:
+    enabled: true
+
+  #Simulation / Точная симуляция хитов
+  simulation:
+    enabled: true
+
+
+# Технология Hunter BadPunch - Подавление ударов читера
+#
+# Default     - Отмена ударов ровно на длительность окна улик сработавшего
+#               чека (~1.5-3 сек), новые обнаружения продлевают блокирование
+# Degradation - Прогрессирующая блокировка ударов по противнику по числу обнаружений за некоторое время
+#               1 = 30%, 2 = 35%, 3 = 42%, 4 = 52%, 5 = 67%, 6 = 88%, 7+ = 95% - Столько процентов ударов блокируем
+
+punish:
+  badpunch:
+    mode: degradation
+    # false - читер видит партиклы и звук при блокировке хитов античитом
+    # true  - читер не видит партиклы и звук при блокировке хитов, античит имитирует читеру будто он наносит удар по противнику, но на деле его урон режется до нуля
+    silent: false
+
+  # Hunter BanHammer - автоматическое наказание
+  # Если игрок наберёт vl обнаружений за time секунд, консоль выполнит cmd.
+  #
+  # vl    - сколько обнаружений нужно набрать
+  # time  - за сколько секунд
+  # cmd   - команда от лица консоли, %player% подстановка
+  banhammer:
+    enabled: false
+    vl: 20
+    time: 300
+    cmd: "ban %player% Hunter | Combat cheating"
